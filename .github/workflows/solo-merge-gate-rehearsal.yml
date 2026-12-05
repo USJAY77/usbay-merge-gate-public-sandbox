@@ -1,0 +1,12 @@
+name: Solo merge-gate rehearsal
+on:
+  pull_request:
+    branches: [rehearsal/solo-merge-gate-disposable]
+permissions: {}
+jobs:
+  native-check:
+    name: sandbox-native-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm synthetic PR scope
+        run: test "$GITHUB_BASE_REF" = rehearsal/solo-merge-gate-disposable
