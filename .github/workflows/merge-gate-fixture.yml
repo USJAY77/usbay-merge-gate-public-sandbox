@@ -1,0 +1,12 @@
+name: Merge gate sandbox
+on:
+  pull_request:
+    branches: [pilot/merge-gate-base]
+permissions: {}
+jobs:
+  native-check:
+    name: sandbox-native-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm synthetic PR scope
+        run: test "$GITHUB_BASE_REF" = pilot/merge-gate-base
